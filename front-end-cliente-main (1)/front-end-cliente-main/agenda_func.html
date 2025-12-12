@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Agenda - TrocaFácil Funcionario</title>
+  <link rel="stylesheet" href="Estilo.css">
+</head>
+<body>
+  <header style="background: #d93025;"> <div class="perfil-header" id="areaPerfilFunc">
+      <div class="avatar-circle" id="avatarLetraFunc" style="background:#fff; color:#d93025;">F</div>
+      <div class="perfil-info">
+        <span class="perfil-nome" id="displayNomeFunc">Funcionário</span>
+        <span class="perfil-email" id="displayEmailFunc">...</span>
+      </div>
+    </div>
+    <div class="logo">Área de Serviço</div>
+    <button id="btnSairFunc" class="btn-logout">Sair</button>
+  </header>
+  
+  <main class="container">
+    <h2>Agenda do Dia</h2>
+    
+    <section class="card">
+      <h3>📅 Agendamentos Pendentes</h3>
+      <div id="listaAgendamentosFunc" style="margin-top: 15px;">
+        <p>Carregando agenda...</p>
+      </div>
+    </section>
+
+    <div style="text-align:center; margin-top: 30px;">
+        <a href="servicos_func.html" class="btn-primary" style="background:#d93025; text-decoration:none;">Gerenciar Serviços (Mudar Status)</a>
+    </div>
+
+  </main>
+  
+  <script type="module">
+    import { verificarSessaoFunc, inicializarEventosFunc, carregarAgendaFunc } from './func.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      verificarSessaoFunc();
+      inicializarEventosFunc();
+      carregarAgendaFunc();
+    });
+  </script>
+
+  </body>
+</html>

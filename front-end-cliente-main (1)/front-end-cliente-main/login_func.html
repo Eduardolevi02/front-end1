@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Funcionário TrocaFácil</title>
+  <link rel="stylesheet" href="Estilo.css">
+</head>
+<body>
+  
+  <main class="container login-container">
+    <div class="login-header" style="color:#d93025;"> <h1>TrocaFácil - Funcionário</h1>
+      <p>Acesse sua área restrita</p>
+    </div>
+
+    <section class="card">
+      <form id="formLoginFunc">
+        <div class="form-group">
+          <label for="emailFunc">E-mail:</label>
+          <input type="email" id="emailFunc" placeholder="funcionario@trocafacil.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="senhaFunc">Senha:</label>
+          <input type="password" id="senhaFunc" placeholder="******" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="background:#d93025;">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module">
+    // Importa APENAS a função necessária para o login da tela 'login_func.html'
+    import { inicializarEventosFunc } from './func.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Inicializa o bloco de eventos, que inclui a lógica de submit do formulário de login
+        inicializarEventosFunc();
+    });
+  </script>
+</body>
+</html>

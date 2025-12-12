@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciar Serviço - TrocaFácil Funcionário</title>
+  <link rel="stylesheet" href="Estilo.css">
+</head>
+<body>
+  <header style="background: #d93025;"> <div class="perfil-header" id="areaPerfilFunc">
+      <div class="avatar-circle" id="avatarLetraFunc" style="background:#fff; color:#d93025;">F</div>
+      <div class="perfil-info">
+        <span class="perfil-nome" id="displayNomeFunc">Funcionário</span>
+        <span class="perfil-email" id="displayEmailFunc">...</span>
+      </div>
+    </div>
+    <div class="logo">Área de Serviço</div>
+    <button id="btnSairFunc" class="btn-logout">Sair</button>
+  </header>
+  
+  <main class="container">
+    <div><a href="agenda_func.html" class="btn-voltar">⬅ Voltar para Agenda</a></div>
+
+    <section class="card" id="detalhesAgendamento">
+      <h2>Detalhes do Agendamento <span id="agendamentoIdDisplay"></span></h2>
+      
+      <div id="infoAgendamento">
+        <p><strong>Status Atual:</strong> <span id="statusAtual" style="font-weight: bold;">Carregando...</span></p>
+        <p><strong>Veículo:</strong> <span id="veiculoInfo"></span></p>
+        <p><strong>Serviço:</strong> <span id="servicoInfo"></span></p>
+        <p><strong>Data/Hora:</strong> <span id="dataHoraInfo"></span></p>
+        <p><strong>Cliente (Simulado):</strong> Cliente Teste (contato@cliente.com)</p>
+      </div>
+
+      <h3 style="margin-top: 30px;">Alterar Status do Serviço</h3>
+      <form id="formAtualizarStatus">
+        <div class="form-group">
+          <label for="novoStatus">Novo Status:</label>
+          <select id="novoStatus" required>
+            <option value="Pendente">Pendente</option>
+            <option value="Em Andamento">Em Andamento</option>
+            <option value="Concluído">Concluído</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+        
+        <button type="submit" class="btn-primary" style="background:#d93025;">Atualizar Serviço</button>
+      </form>
+    </section>
+
+  </main>
+  
+  <script type="module">
+    import { verificarSessaoFunc, inicializarEventosFunc, carregarDetalhesAgendamento, inicializarEventosServicos } from './func.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      verificarSessaoFunc();
+      inicializarEventosFunc();
+      
+      // Funções específicas desta tela
+      carregarDetalhesAgendamento();
+      inicializarEventosServicos();
+    });
+  </script>
+
+  </body>
+</html>
